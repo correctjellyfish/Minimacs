@@ -23,10 +23,6 @@
 (setq scroll-margin 2)
 (setq scroll-conservatively 101)
 
-;; Update the cursor shape inside a terminal; e.g. when in insert mode
-;; when using Evil (Vim emulation) change the cursor to a bar.
-(setopt xterm-update-cursor t)
-
 ;; Tab-line to show buffers as tabs
 (global-tab-line-mode)
 
@@ -52,7 +48,7 @@
 (add-hook 'text-mode-hook 'visual-line-mode)
 
 (setopt global-hl-line-sticky-flag 'window) ; Every window gets own hl-line instance
-(global-hl-line-mode)
+;; (setq global-hl-line-mode nil)
 
 ;; Theme setup
 (use-package tokyo-night
@@ -63,9 +59,9 @@
   :ensure t
   :config
   (load-theme 'almost-mono-white t t))
-(use-package emacs
-  :config
-  (load-theme minimacs-theme t))
+(if (window-system)
+    (load-theme minimacs-theme t)
+  (load-theme minimacs-terminal-theme t))
 
 ;; Help tracking cursor
 (use-package beacon
@@ -73,8 +69,8 @@
   (beacon-mode 1))
 
 ;; Set modes to highlight current line in
-(let ((hl-line-hooks '(text-mode-hook prog-mode-hook)))
-  (mapc (lambda (hook) (add-hook hook 'hl-line-mode)) hl-line-hooks))
+;; (let ((hl-line-hooks '(text-mode-hook prog-mode-hook)))
+;;   (mapc (lambda (hook) (add-hook hook 'hl-line-mode)) hl-line-hooks))
 
 ;; Show matching delimiters
 (setopt show-paren-delay 0)

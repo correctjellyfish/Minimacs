@@ -44,8 +44,8 @@
 ;; These settings apply to the first frame created. The
 ;; (back|fore)ground-color settings need to live here so that a
 ;; theme's background color applies correctly to subsequent frames.
-(setq initial-frame-alist '((fullscreen . maximized)
-                            ;; Setting the face in here prevents flashes of
-                            ;; color as the theme gets activated
-                            (background-color . "#000000")
-                            (foreground-color . "#ffffff")))
+;; (setq initial-frame-alist '((fullscreen . maximized)
+;;                             ;; Setting the face in here prevents flashes of
+;;                             ;; color as the theme gets activated
+;;                             (background-color . "#000000")
+;;                             (foreground-color . "#ffffff")))
