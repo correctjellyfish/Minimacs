@@ -47,11 +47,13 @@
 
 (use-package eldoc-box
   :ensure t
-  :hook (prog-mode . eldoc-box-hover-mode)
+  :hook (eldoc-mode . eldoc-box-hover-at-point-mode)
   :config
-  (setq eldoc-box-max-pixel-height (* (line-pixel-height) 20))
-  (setq eldoc-box-max-pixel-width (* (window-font-height) 30))
+  (setq eldoc-box-max-pixel-height (* (line-pixel-height) 40))
+  (setq eldoc-box-max-pixel-width (* (window-font-height) 100))
   )
+
+
 
 (use-package consult-eglot
   :ensure t
@@ -60,7 +62,6 @@
               ("s" . consult-eglot-symbols)
               ))
 
-(add-hook 'eglot-managed-mode-hook #'eldoc-box-hover-mode t)
 
 
 ;; Function to pin main file for tinymist in Typst projects
