@@ -100,6 +100,15 @@
   )
 (global-set-key (kbd "C-c l") 'minimacs-language-keymap)
 
+;;;;;;;;;;;;;;;;;;;;
+;;; Com[p]letion ;;;
+;;;;;;;;;;;;;;;;;;;;
+(defvar-keymap minimacs-completion-keymap
+  :doc "Completion related keys"
+  :prefix t
+  )
+(global-set-key (kbd "C-c p") 'minimacs-completion-keymap)
+
 ;;;;;;;;;;;;;;
 ;;; Search ;;;
 ;;;;;;;;;;;;;;

@@ -30,13 +30,19 @@
   :config
   (corfu-popupinfo-mode))
 
-;; Fancy completion-at-point functions; there's too much in the cape package to
-;; configure here; dive in when you're comfortable!
+;; Adds additional completion at point functions
 (use-package cape
+  :bind (:map minimacs-completion-keymap
+              ("f" . #'cape-file)
+              ("d" . #'cape-dict)
+              ("b" . #'cape-dabbrev)
+              ("a" . #'cape-abbrev)
+              )
   :init
-  (add-to-list 'completion-at-point-functions #'cape-dabbrev)
-  (add-to-list 'completion-at-point-functions #'cape-dict)
-  (add-to-list 'completion-at-point-functions #'cape-file))
+  (add-hook 'completion-at-point-functions #'cape-dabbrev)
+  (add-hook 'completion-at-point-functions #'cape-abbrev)
+  (add-hook 'completion-at-point-functions #'cape-file)
+  )
 
 ;; Pretty icons for corfu
 (use-package kind-icon

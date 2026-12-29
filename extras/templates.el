@@ -8,7 +8,7 @@
   :bind (("M-*" . tempel-insert)
          ("M-+" . tempel-complete)
          :map tempel-map
-         ("C-c RET" . tempel-done)
+         ("C-c RET" . tempel-done))
   :init
    (defun tempel-setup-capf ()
     ;; Add the Tempel Capf to `completion-at-point-functions'.  `tempel-expand'
@@ -16,10 +16,10 @@
     ;; programming mode Capf, such that it will be tried first.
     (setq-local completion-at-point-functions
                 (cons #'tempel-expand completion-at-point-functions))
-    (setq-local corfu-auto-trigger "/"
-                completion-at-point-functions
-                (cons (cape-capf-trigger #'tempel-complete ?/)
-                      completion-at-point-functions))
+    ;; (setq-local corfu-auto-trigger "/"
+    ;;             completion-at-point-functions
+    ;;             (cons (cape-capf-trigger #'tempel-complete ?/)
+    ;;                   completion-at-point-functions))
   )
 
   (add-hook 'conf-mode-hook 'tempel-setup-capf)
