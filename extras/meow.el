@@ -51,7 +51,7 @@
      '("/" . meow-keypad-describe-key)
      '("?" . meow-cheatsheet)
      ;; Avy jump
-     '("SPC" . avy-goto-word-or-subword-1))
+     '("SPC" . avy-goto-char-timer))
     (meow-normal-define-key
      '("0" . meow-expand-0)
      '("9" . meow-expand-9)
