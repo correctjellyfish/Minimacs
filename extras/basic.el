@@ -27,6 +27,9 @@
 (setopt auto-revert-check-vc-info t)
 (global-auto-revert-mode)
 
+;; Truncate lines in prog-mode
+(add-hook 'prog-mode-hook (lambda () (setq truncate-lines t)))
+
 ;; Save history of minibuffer: future invocations will have
 ;; recently-used selections sorted first
 (savehist-mode)
