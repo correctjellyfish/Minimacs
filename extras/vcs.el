@@ -18,4 +18,4 @@
 ;; Git signs in gutter
 (use-package diff-hl
   :ensure t
-  :hook (prog-mode . diff-hl-mode))
+  :hook (prog-mode . diff-hl-margin-mode))
