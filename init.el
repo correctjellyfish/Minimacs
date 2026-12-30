@@ -100,6 +100,15 @@
   )
 (global-set-key (kbd "C-c l") 'minimacs-language-keymap)
 
+;;;;;;;;;;;;;
+;;; Notes ;;;
+;;;;;;;;;;;;;
+(defvar-keymap minimacs-notes-keymap
+  :doc "Notes (denote) related keys"
+  :prefix t
+  )
+(global-set-key (kbd "C-c n") 'minimacs-notes-keymap)
+
 ;;;;;;;;;;;;;;;;;;;;
 ;;; Com[p]letion ;;;
 ;;;;;;;;;;;;;;;;;;;;
@@ -247,6 +256,13 @@
 ;;;
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 (load-file (expand-file-name "extras/writing.el" user-emacs-directory))
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;;
+;;;   Notes
+;;;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+(load-file (expand-file-name "extras/notes.el" user-emacs-directory))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;;
