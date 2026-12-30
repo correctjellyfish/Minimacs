@@ -56,16 +56,16 @@
 
 ;; Move lines or region
 (use-package drag-stuff
-             :ensure t
-             :config
-             (drag-stuff-define-keys)
-             (drag-stuff-global-mode 1))
+  :ensure t
+  :config
+  (drag-stuff-define-keys)
+  (drag-stuff-global-mode 1))
 
 ;; Various useful functions
 (use-package crux
   :ensure t
   :bind (
-	 ("C-k" . crux-smart-kill-line)
+	     ("C-k" . crux-smart-kill-line)
          :map minimacs-utils-keymap
 	     ("d" . crux-duplicate-current-line-or-region)
 	     ("j" . crux-top-join-line)
@@ -158,14 +158,13 @@
 (use-package format-all
   :ensure t
   :commands (format-all-mode format-all-buffer)
-  :hook ((prog-mode typst-ts-mode) . format-all-mode)
   :bind (:map minimacs-buffer-keymap ("f" . format-all-buffer))
   :config
   (setq-default format-all-formatters
 		        '(
 		          ("Shell" (shfmt "-i" "4" "-ci"))
 		          ("Markdown" (mdformat))
-                          ("Typst" (typstyle "--wrap-text=fill"))
+                  ("Typst" (typstyle "--wrap-text=fill"))
 		          )
                 )
   )
