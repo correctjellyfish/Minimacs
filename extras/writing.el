@@ -4,12 +4,6 @@
 ;;;   Writing
 ;;;
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;; Enable flyspell prog mode when activating prog-mode
-(add-hook 'prog-mode-hook #'flyspell-prog-mode)
-
-;; Enable flyspell mode for text mode
-(add-hook 'text-mode-hook #'flyspell-mode)
-
 ;; Citation help
 (use-package citar
              :ensure t
@@ -24,9 +18,9 @@
              )
 
 ;; Focus by dimming text outside of region
-(use-package focus 
+(use-package focus
              :commands (focus-mode)
-             :config 
+             :config
              (add-to-list 'focus-mode-to-thing '(typst-ts-mode . paragraph))
              (add-to-list 'focus-mode-to-thing '(markdown-mode . paragraph))
              (add-to-list 'focus-mode-to-thing '(text-mode . paragraph))
@@ -66,4 +60,10 @@
   :ensure t
   :bind (:map minimacs-writing-keymap
               ("z" . writeroom-mode))
+  )
+
+;; Spellchecking
+(use-package jinx
+  :hook ((prog-mode text-mode) . jinx-mode)
+  :bind ("M-$" . jinx-correct)
   )
