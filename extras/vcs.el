@@ -16,13 +16,6 @@
                     ("t" . git-timemachine)))
 
 ;; Git signs in gutter
-(use-package git-gutter
-             :ensure t
-             :hook (prog-mode . git-gutter-mode)
-             :config (git-gutter:linum-setup)
-             :bind (:map minimacs-vcs-keymap
-                    ("n" . git-gutter:next-hunk)
-                    ("p" . git-gutter:previous-hunk)
-                    ("P" . git-gutter:popup-hunk)
-                    ("s" . git-gutter:stage-hunk)
-                    ("r" . git-gutter:revert-hunk)))
+(use-package diff-hl
+  :ensure t
+  :hook (prog-mode . diff-hl-mode))
