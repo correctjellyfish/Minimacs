@@ -49,8 +49,8 @@
   :ensure t
   :hook (eldoc-mode . eldoc-box-hover-at-point-mode)
   :config
-  (setq eldoc-box-max-pixel-height (* (line-pixel-height) 40))
-  (setq eldoc-box-max-pixel-width (* (window-font-height) 100))
+  (setq eldoc-box-max-pixel-height (* (line-pixel-height) 30))
+  (setq eldoc-box-max-pixel-width (* (window-font-height) 50))
   )
 
 
