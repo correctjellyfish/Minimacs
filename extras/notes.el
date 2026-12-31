@@ -52,7 +52,7 @@
 (use-package denote-menu
   :straight t
   :bind (:map minimacs-notes-keymap
-              ("m" . denote-menu)
+              ("m" . list-denotes)
               :map denote-menu-mode-map
               ("/ k" . denote-menu-filter-by-keyword)
               ("/ f" . denote-menu-filter)
