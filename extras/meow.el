@@ -127,7 +127,7 @@
      '("o" . expreg-expand)
      '("O" . expreg-contract)
      ;; Multiple-Cursors
-     '("V" . mc/mark-next-like-this-word)
+     '("V" . mc/mark-next-like-this)
      ;; Move between windows
      '("C-<up>" . windmove-up)
      '("C-<down>" . windmove-down)
