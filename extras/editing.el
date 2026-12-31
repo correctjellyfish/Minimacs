@@ -69,7 +69,7 @@
     ("q" mc/mark-pop "pop")
     ("N" mc/skip-to-next-like-this "skip")
     ("P" mc/skip-to-previous-like-this "skip prev")
-    ("a" mc/vertical-align "align"))
+    ("a" mc/vertical-align-with-space "align"))
   :bind
   (:map minimacs-multicursor-keymap
         ("n" . minimacs-cursor-hydra/mc/mark-next-like-this-word)
