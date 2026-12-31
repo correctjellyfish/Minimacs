@@ -126,6 +126,8 @@
      '("N" . centaur-tabs-forward)
      '("o" . expreg-expand)
      '("O" . expreg-contract)
+     ;; Multiple-Cursors
+     '("V" . mc/mark-next-like-this-word)
      ;; Move between windows
      '("C-<up>" . windmove-up)
      '("C-<down>" . windmove-down)

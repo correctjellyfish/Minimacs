@@ -26,7 +26,7 @@
   :config (setq expreg-restore-point-on-quit t)
   :commands (expreg-expand expreg-contract))
 
-;; Todo Comments
+;; TODO Comments
 (use-package comment-tags
   :straight t
   :config
@@ -53,6 +53,54 @@
 (use-package surround
   :straight t
   :bind-keymap ("M-'" . surround-keymap))
+
+;; Multiple Cursors (Sometimes beacon mode doesn't cut it)
+(use-package multiple-cursors
+  :straight t
+  :config
+  (define-key mc/keymap (kbd "<return>") nil)
+  :init
+  (defhydra minimacs-cursor-hydra ()
+    "Multiple cursors"
+    ("j" mc/mark-next-like-this "next")
+    ("k" mc/mark-previous-like-this "prev")
+    ("n" mc/mark-next-like-this-word "next-word")
+    ("p" mc/mark-previous-like-this-word "prev-word")
+    ("q" mc/mark-pop "pop")
+    ("N" mc/skip-to-next-like-this "skip")
+    ("P" mc/skip-to-previous-like-this "skip prev")
+    ("a" mc/vertical-align "align"))
+  :bind
+  (:map minimacs-multicursor-keymap
+        ("n" . minimacs-cursor-hydra/mc/mark-next-like-this-word)
+        ("p" . minimacs-cursor-hydra/mc/mark-previous-like-this-word)
+        ("q" . minimacs-cursor-hydra/mc/mark-pop)
+        ("N" . minimacs-cursor-hydra/mc/skip-to-next-like-this)
+        ("P" . minimacs-cursor-hydra/mc/skip-to-next-like-this)
+        ("s" . mc/edit-beginnings-of-lines)
+        ("e" . mc/edit-beginnings-of-lines)
+        ("l" . mc/edit-lines)
+        ("r" . mc/mark-all-in-region)
+        ("a" . minimacs-cursor-hydra/mc/vertical-align)
+        ("j" . minimacs-cursor-hydra/mc/mark-next-like-this)
+        ("k" . minimacs-cursor-hydra/mc/mark-previous-like-this))
+  :commands (mc/mark-next-like-this-word
+             mc/mark-previous-like-this-word
+             mc/mark-next-like-this-word
+             mc/mark-previous-like-this-word
+             mc/mark-pop
+             mc/skip-to-next-like-this
+             mc/skip-to-next-like-this
+             mc/edit-beginnings-of-lines
+             mc/edit-beginnings-of-lines
+             mc/edit-lines
+             mc/mark-all-in-region
+             mc/vertical-align
+             mc/mark-next-like-this
+             mc/mark-previous-like-this))
+
+;; Create a hydra for easier creation of cursors
+
 
 ;; Move lines or region
 (use-package drag-stuff

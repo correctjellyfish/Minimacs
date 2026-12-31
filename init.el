@@ -97,6 +97,15 @@
   )
 (global-set-key (kbd "C-c l") 'minimacs-language-keymap)
 
+;;;;;;;;;;;;;;;;;;;;;;;
+;;; Multiple Cursor ;;;
+;;;;;;;;;;;;;;;;;;;;;;;
+(defvar-keymap minimacs-multicursor-keymap
+  :doc "Multiple cursor related keys"
+  :prefix t
+  )
+(global-set-key (kbd "C-c m") 'minimacs-multicursor-keymap)
+
 ;;;;;;;;;;;;;
 ;;; Notes ;;;
 ;;;;;;;;;;;;;

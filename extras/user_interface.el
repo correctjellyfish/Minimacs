@@ -107,7 +107,6 @@
 ;; Nicer tabline
 (use-package centaur-tabs
   :straight t
-  :hook (dashboard-mode . centaur-tabs-local-mode)
   :config
   (setq centaur-tabs-style "chamfer")
   (setq centaur-tabs-set-icons t)

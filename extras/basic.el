@@ -111,3 +111,6 @@ If the new path's directories does not exist, create them."
 ;; Replace selection when typing (or pasting)
 (delete-selection-mode 1)
 
+;; Hydra for more ergonomic keymaps
+(use-package hydra
+  :straight t)
