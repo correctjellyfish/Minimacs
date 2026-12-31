@@ -96,20 +96,10 @@
   "Insert '<-' at point, moving point forward."
   (interactive)
   (insert "<-"))
-;; use Air to format the content of the file
-(defun run-air-on-r-save ()
-  "Run Air after saving .R files and refresh buffer."
-  (when (and (stringp buffer-file-name)
-             (string-match "\\.R$" buffer-file-name))
-    (let ((current-buffer (current-buffer)))
-      (shell-command (concat "air format " buffer-file-name))
-      ;; Refresh buffer from disk
-      (with-current-buffer current-buffer
-        (revert-buffer nil t t)))))
+
 (use-package ess
   :ensure t
   :mode ("\\.[rR]\\'" . ess-r-mode)
-  :hook (after-save . run-air-on-r-save)
   :config
   (keymap-global-set "C-c >" #'my/insert-R-pipe)
   (keymap-global-set "C-c -" #'my/insert-R-assignment)
