@@ -322,6 +322,8 @@
      default))
  '(package-selected-packages
    '(citar-typst compile-angel drag-stuff eglot macrostep which-key))
+ '(package-vc-selected-packages
+   '((lambda-line :url "https://codeberg.org/Lambda-Emacs/lambda-line")))
  '(safe-local-variable-values
    '((eval setq-local citar-bibliography
            (list

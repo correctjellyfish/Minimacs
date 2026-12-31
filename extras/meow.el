@@ -122,8 +122,8 @@
      '("{" . backward-paragraph)
      '("(" . meow-page-up)
      '(")" . meow-page-down)
-     '("P" . tab-line-switch-to-prev-tab)
-     '("N" . tab-line-switch-to-next-tab)
+     '("P" . centaur-tabs-backward)
+     '("N" . centaur-tabs-forward)
      '("o" . expreg-expand)
      '("O" . expreg-contract)
      ;; Move between windows

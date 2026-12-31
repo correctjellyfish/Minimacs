@@ -5,8 +5,6 @@
 ;;;
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Mode line information
-(setopt line-number-mode t)                        ; Show current line in modeline
-(setopt column-number-mode t)                      ; Show column as well
 (setopt mode-line-collapse-minor-modes nil)        ; nil default; set to `t' to hide minor modes
 
 (setopt x-underline-at-descent-line nil)           ; Prettier underlines
@@ -24,7 +22,7 @@
 (setq scroll-conservatively 101)
 
 ;; Tab-line to show buffers as tabs
-(global-tab-line-mode)
+;; (global-tab-line-mode)
 
 ;; These are too personal to prescribe a default; uncomment and
 ;; configure according to your tastes
@@ -44,11 +42,13 @@
 (setq display-line-numbers-type 'relative) ; Use relative numbers
 (global-display-line-numbers-mode)
 
+;; Show which function in modeline
+(which-function-mode t)
+
 ;; Nice line wrapping when working with text
 (add-hook 'text-mode-hook 'visual-line-mode)
 
 (setopt global-hl-line-sticky-flag 'window) ; Every window gets own hl-line instance
-;; (setq global-hl-line-mode nil)
 
 ;; Theme setup
 (use-package tokyo-night
@@ -68,9 +68,18 @@
   :config
   (beacon-mode 1))
 
-;; Set modes to highlight current line in
-;; (let ((hl-line-hooks '(text-mode-hook prog-mode-hook)))
-;;   (mapc (lambda (hook) (add-hook hook 'hl-line-mode)) hl-line-hooks))
+;; Add icons
+(use-package all-the-icons
+  :if (display-graphic-p))
+(use-package nerd-icons
+  :vc (:url "https://github.com/emacsmirror/nerd-icons.git")
+  :custom
+  ;; The Nerd Font you want to use in GUI
+  ;; "Symbols Nerd Font Mono" is the default and is recommended
+  ;; but you can use any other Nerd Font if you want
+  (nerd-icons-font-family "FiraCode Nerd Font Mono")
+  )
+
 
 ;; Show matching delimiters
 (setopt show-paren-delay 0)
@@ -91,6 +100,23 @@
   :bind (
          :map minimacs-file-keymap ("t" . treemacs))
   )
+
+;; Nicer tabline
+(use-package centaur-tabs
+  :demand
+  :ensure t
+  :config
+  (setq centaur-tabs-style "chamfer")
+  (setq centaur-tabs-set-icons t)
+  (setq centaur-tabs-icon-type 'nerd-icons)
+  (centaur-tabs-mode t)
+  )
+
+;; Nicer modeline
+(use-package doom-modeline
+  :ensure t
+  :init (doom-modeline-mode 1))
+
 ;; Get a random element of a list
 (defun random-element-of-list (items)
   (let* ((size (length items))
