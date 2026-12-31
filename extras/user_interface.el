@@ -143,6 +143,10 @@
 (use-package dashboard
   :straight t
   :config
+  (setq dashboard-display-icons-p t)     ; display icons on both GUI and terminal
+  (setq dashboard-icon-type 'nerd-icons) ; use `nerd-icons' package
+  (setq dashboard-set-heading-icons t)
+  (setq dashboard-set-file-icons t)
   (setq dashboard-banner-logo-title (random-element-of-list logo-titles))
   (setq dashboard-footer-messages (list (shell-command-to-string "fortune")))
   (setq dashboard-startup-banner (random-element-of-list (directory-files (expand-file-name "images/" user-emacs-directory) t "\\.txt")))
