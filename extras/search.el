@@ -6,6 +6,7 @@
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Consult: Misc. enhanced commands
 (use-package consult
+  :straight t
   :bind (
          ;; Drop-in replacements
          ("C-x b" . consult-buffer)     ; orig. switch-to-buffer
@@ -43,7 +44,7 @@
 
 ;; Modify search results en mass
 (use-package wgrep
-  :ensure t
+  :straight t
   :config
   (setq wgrep-auto-save-buffer t))
 

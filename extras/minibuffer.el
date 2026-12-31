@@ -31,17 +31,17 @@
 
 ;; Vertico: better vertical completion for minibuffer commands
 (use-package vertico
+  :straight t
   :init
   ;; You'll want to make sure that e.g. fido-mode isn't enabled
   (vertico-mode))
 
 (use-package vertico-directory
-  :ensure nil
   :after vertico
   :bind (:map vertico-map
               ("M-DEL" . vertico-directory-delete-word)))
 
 ;; Marginalia: annotations for minibuffer
 (use-package marginalia
-  :config
-  (marginalia-mode))
+  :straight t
+  :config (marginalia-mode))

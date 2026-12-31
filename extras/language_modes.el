@@ -5,14 +5,17 @@
 ;;;
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 (use-package markdown-mode
+  :straight t
   :hook ((markdown-mode . visual-line-mode)))
 
-(use-package yaml-mode)
+(use-package yaml-mode
+  :straight t)
 
-(use-package json-mode)
+(use-package json-mode
+  :straight t)
 
 (use-package markdown-mode
-  :ensure t
+  :straight t
   :hook ((markdown-mode . visual-line-mode))
   :mode (("README\\.md\\'" . gfm-mode)
          ("\\.md\\'" . markdown-mode))
@@ -20,70 +23,69 @@
   )
 
 (use-package yaml-mode
-  :ensure t
+  :straight t
   :mode ("\\.yaml\\'"
 	 "\\.yml\\'")
   )
 
 (use-package json-mode
-  :ensure t
+  :straight t
   :mode ("\\.json\\'"
 	 "\\.jsonc\\'")
   )
 
 ;; CSV
 (use-package csv-mode
-  :ensure t
+  :straight t
   :mode ("\\.csv\\'"
 	 "\\.tsv\\'")
   )
 
 ;; Rust
 (use-package rust-mode
-  :ensure t
+  :straight t
   :hook (rust-mode . lsp)
   )
 
 ;; Java
 (use-package java-ts-mode
-  :ensure nil
+  :straight nil
   :mode "\\.java\\'")
 
 ;; Clojure
 (use-package clojure-mode
-  :ensure t
+  :straight t
   :hook (clojure-mode . lsp)
   :mode ("\\.clj\\'")
   )
 
 ;; Java Treesitter Mode
 (use-package java-ts-mode
-  :ensure nil
+  :straight nil
   :mode "\\.java\\'"
   )
 
 ;; Go-ts-mode (built-in)
 (use-package go-ts-mode
-  :ensure nil ;; builtin
   :mode "\\.go\\'"
   :config (require 'dap-dlv-go))
 
 
 ;; Typst
 (use-package typst-ts-mode
-  :ensure t
-  :vc (:url "https://codeberg.org/meow_king/typst-ts-mode.git")
+  :straight (:host codeberg :repo "meow_king/typst-ts-mode"
+             :branch "main")
   :mode "\\.typ\\'"
   )
 
 ;; Meson
 (use-package meson-mode
-  :ensure t
+  :straight t
   :mode "meson.build\\'")
 
 ;; Justfile
 (use-package just-mode
-  :ensure t
+  :straight t
   :mode "justfile\\'")
 
 ;; R
@@ -98,7 +100,7 @@
   (insert "<-"))
 
 (use-package ess
-  :ensure t
+  :straight t
   :mode ("\\.[rR]\\'" . ess-r-mode)
   :config
   (keymap-global-set "C-c >" #'my/insert-R-pipe)
@@ -107,32 +109,32 @@
 
 ;; Major mode for OCaml programming
 (use-package tuareg
-  :ensure t
+  :straight t
   :mode (("\\.ocamlinit\\'" . tuareg-mode)))
 
 ;; Major mode for editing Dune project files
 (use-package dune
-  :ensure t)
+  :straight t)
 
 ;; Merlin provides advanced IDE features
 (use-package merlin
-  :ensure t
+  :straight t
   :config
   (add-hook 'tuareg-mode-hook #'merlin-mode)
   ;; we're using flycheck instead
   (setq merlin-error-after-save nil))
 
 (use-package merlin-eldoc
-  :ensure t
+  :straight t
   :hook ((tuareg-mode) . merlin-eldoc-setup))
 
 ;; This uses Merlin internally
 (use-package flycheck-ocaml
-  :ensure t
+  :straight t
   :config
   (flycheck-ocaml-setup))
 
 ;; Zig programming language
 (use-package zig-mode
-  :ensure t
+  :straight t
   :mode ("\\.zig\\'" "\\.zon\\'"))

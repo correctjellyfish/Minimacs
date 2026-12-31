@@ -6,7 +6,7 @@
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Casual (for dired transient mode)
 (use-package casual
-  :ensure t
+  :straight t
   :after dired
   :bind (
 	 :map dired-mode-map

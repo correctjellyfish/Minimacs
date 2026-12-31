@@ -5,6 +5,7 @@
 ;;;
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 (use-package tempel
+  :straight t
   :bind (("M-*" . tempel-insert)
          ("M-+" . tempel-complete)
          :map tempel-map
@@ -30,6 +31,8 @@
 
 ;; Snippet collection
 (use-package tempel-collection
-  :ensure t
+  :straight t
   :after tempel)
 
+(provide 'templates)
+;;; templates.el ends here

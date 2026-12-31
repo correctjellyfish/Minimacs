@@ -51,12 +51,15 @@
 (setopt global-hl-line-sticky-flag 'window) ; Every window gets own hl-line instance
 
 ;; Theme setup
+(defvar minimacs-theme 'tokyo-night)
+(defvar minimacs-writing-theme 'almost-mono-white)
+(defvar minimacs-terminal-theme 'tokyo-night)
 (use-package tokyo-night
-  :ensure t
+  :straight t
   :config (load-theme 'tokyo-night t t))
 ;; Light theme for writing
 (use-package almost-mono-themes
-  :ensure t
+  :straight t
   :config
   (load-theme 'almost-mono-white t t))
 (if (window-system)
@@ -65,18 +68,18 @@
 
 ;; Help tracking cursor
 (use-package beacon
+  :straight t
   :config
   (beacon-mode 1))
 
 ;; Add icons
-(use-package all-the-icons
-  :if (display-graphic-p))
 (use-package nerd-icons
-  :vc (:url "https://github.com/emacsmirror/nerd-icons.git")
+  :straight (nerd-icons
+             :type git
+             :host github
+             :repo "rainstormstudio/nerd-icons.el"
+             :files (:defaults "data"))
   :custom
-  ;; The Nerd Font you want to use in GUI
-  ;; "Symbols Nerd Font Mono" is the default and is recommended
-  ;; but you can use any other Nerd Font if you want
   (nerd-icons-font-family "FiraCode Nerd Font Mono")
   )
 
@@ -95,7 +98,7 @@
 
 ;; File tree
 (use-package treemacs
-  :ensure t
+  :straight t
   :commands treemacs
   :bind (
          :map minimacs-file-keymap ("t" . treemacs))
@@ -103,8 +106,8 @@
 
 ;; Nicer tabline
 (use-package centaur-tabs
-  :demand
-  :ensure t
+  :straight t
+  :hook (dashboard-mode . centaur-tabs-local-mode)
   :config
   (setq centaur-tabs-style "chamfer")
   (setq centaur-tabs-set-icons t)
@@ -114,7 +117,7 @@
 
 ;; Nicer modeline
 (use-package doom-modeline
-  :ensure t
+  :straight t
   :init (doom-modeline-mode 1))
 
 ;; Get a random element of a list
@@ -138,7 +141,7 @@
 
 ;; Welcome Screen
 (use-package dashboard
-  :ensure t
+  :straight t
   :config
   (setq dashboard-banner-logo-title (random-element-of-list logo-titles))
   (setq dashboard-footer-messages (list (shell-command-to-string "fortune")))
@@ -152,15 +155,15 @@
 
 ;; Indent guides
 (use-package indent-bars
-  :ensure t
+  :straight t
   :hook ((python-ts-mode yaml-mode) . indent-bars-mode))
 
 ;; Mark matching parens by color
 (use-package rainbow-delimiters
-  :ensure t
+  :straight t
   :hook (prog-mode . rainbow-delimiters-mode))
 
 ;; Mark colors in buffers
 (use-package rainbow-mode
-  :ensure t
+  :straight t
   :hook (prog-mode . rainbow-mode))

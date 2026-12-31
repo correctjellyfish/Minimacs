@@ -36,7 +36,7 @@
 ;;   )
 
 (use-package vterm
-  :ensure t
+  :straight t
   :bind (:map minimacs-term-keymap
               ("t" . vterm))
   )
@@ -44,6 +44,7 @@
 
 ;; Floating/Popup terminal
 (use-package popterm
+  :straight t
   :bind (("C-`"   . popterm-toggle)
          ("C-~"   . popterm-toggle-cd)
          ([f9]    . popterm-window-toggle))
@@ -67,6 +68,7 @@
 
 ;; Python definition
 (use-package termint
+  :straight t
   :after python
   :bind (:map minimacs-repl-keymap
               ("s" . #'termint-ipython-start-in-split))
@@ -122,7 +124,7 @@
 
 ;; CIDER (clojure REPL)
 (use-package cider
-  :ensure t
+  :straight t
   :commands (cider-jack-in))
 
 (defun minimacs-clojure-mode-setup ()

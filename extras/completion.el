@@ -6,6 +6,7 @@
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Corfu: Popup completion-at-point
 (use-package corfu
+  :straight t
   :init
   (global-corfu-mode)
   :bind
@@ -22,7 +23,6 @@
 ;; Part of corfu
 (use-package corfu-popupinfo
   :after corfu
-  :ensure nil
   :hook (corfu-mode . corfu-popupinfo-mode)
   :custom
   (corfu-popupinfo-delay '(0.25 . 0.1))
@@ -32,6 +32,7 @@
 
 ;; Adds additional completion at point functions
 (use-package cape
+  :straight t
   :bind (:map minimacs-completion-keymap
               ("f" . #'cape-file)
               ("d" . #'cape-dict)
@@ -46,6 +47,7 @@
 
 ;; Pretty icons for corfu
 (use-package kind-icon
+  :straight t
   :if (display-graphic-p)
   :after corfu
   :config
@@ -54,6 +56,7 @@
 ;; Orderless: powerful completion style
 ;; Optionally use the `orderless' completion style.
 (use-package orderless
+  :straight t
   :custom
   ;; (orderless-style-dispatchers '(orderless-affix-dispatch))
   ;; (orderless-component-separator #'orderless-escapable-split-on-space)

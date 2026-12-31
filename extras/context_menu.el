@@ -8,6 +8,7 @@
 ;; Embark: supercharged context-dependent menu; kinda like a
 ;; super-charged right-click.
 (use-package embark
+  :straight t
   :after (avy embark-consult)
   :bind (
          ("C-c a" . embark-act)   ; bind this to an easy key to hit
@@ -30,4 +31,4 @@
   )
 
 (use-package embark-consult
-   :ensure t)
+  :straight t)

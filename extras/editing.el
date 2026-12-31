@@ -9,26 +9,26 @@
 
 ;; Better Undo
 (use-package vundo
-  :ensure t
+  :straight t
   :bind (:map minimacs-utils-keymap
               ("u" . vundo))
   )
 
 ;; Remove Whitespace
 (use-package ws-butler
-  :ensure t
+  :straight t
   :defer t
   :hook (prog-mode . ws-butler-mode))
 
 ;; Expand region
 (use-package expreg
+  :straight t
   :config (setq expreg-restore-point-on-quit t)
-  :ensure t
   :commands (expreg-expand expreg-contract))
 
 ;; Todo Comments
 (use-package comment-tags
-  :ensure t
+  :straight t
   :config
   (setq comment-tags-keyword-faces
         `(("TODO" . ,(list :weight 'bold :foreground "#28ABE3"))
@@ -51,19 +51,19 @@
 
 ;; Surround
 (use-package surround
-  :ensure t
+  :straight t
   :bind-keymap ("M-'" . surround-keymap))
 
 ;; Move lines or region
 (use-package drag-stuff
-  :ensure t
+  :straight t
   :config
   (drag-stuff-define-keys)
   (drag-stuff-global-mode 1))
 
 ;; Various useful functions
 (use-package crux
-  :ensure t
+  :straight t
   :bind (
 	     ("C-k" . crux-smart-kill-line)
          :map minimacs-utils-keymap
@@ -113,39 +113,28 @@
 ;;;  Project   ;;
 ;;;;;;;;;;;;;;;;;
 ;; Project management
-(use-package project
-  :custom
-  (when (>= emacs-major-version 30)
-    (project-mode-line t)))         ; show project name in modeline
+(use-package project)         ; show project name in modeline
 
 
 ;;;;;;;;;;;;;;;;;
 ;;;  Linting   ;;
 ;;;;;;;;;;;;;;;;;
-
 (use-package flycheck
-  :ensure t
+  :straight t
   :init
   (setq-default flycheck-disabled-checkers '(r-lintr)) ;; lintr is VERY slow
   :config
   (global-flycheck-mode)
-  (flycheck-pos-tip-mode)
+  (flycheck-annotate-mode)
   (global-flycheck-eglot-mode 1)
-  :bind (
-         :map minimacs-errors-keymap
+  :bind (:map minimacs-errors-keymap
          ("n" . flycheck-next-error )
          ("p" . flycheck-previous-error )
          ("e" . flycheck-explain-error-at-point )
          ("l" . flycheck-list-errors )
          ("s" . flycheck-select-checker )
          ("x" . flycheck-buffer )
-         ("v" . flycheck-verify-setup )
-         )
-  )
-
-(use-package flycheck-pos-tip
-  :ensure t
-  :after flycheck)
+         ("v" . flycheck-verify-setup )))
 
 ;;;;;;;;;;;;;;;;;;;;
 ;;;  Formatting   ;;
@@ -155,15 +144,10 @@
                '( "Typst" typst-mode typst-ts-mode)))
 
 (use-package format-all
-  :ensure t
+  :straight t
   :commands (format-all-mode format-all-buffer)
   :bind (:map minimacs-buffer-keymap ("f" . format-all-buffer))
-  :config
-  (setq-default format-all-formatters
-		        '(
-		          ("Shell" (shfmt "-i" "4" "-ci"))
+  :config (setq-default format-all-formatters
+		        '(("Shell" (shfmt "-i" "4" "-ci"))
 		          ("Markdown" (mdformat))
-                  ("Typst" (typstyle "--wrap-text=fill"))
-		          )
-                )
-  )
+                  ("Typst" (typstyle "--wrap-text=fill")))))

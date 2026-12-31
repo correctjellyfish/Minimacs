@@ -7,15 +7,11 @@
 (use-package eglot
   ;; Configure hooks to automatically turn-on eglot for selected modes
   :hook
-  (
-   ((
-     python-ts-mode
+  (((python-ts-mode
      markdown-mode
      typst-ts-mode
      zig-mode
-     ess-r-mode
-     ) . eglot-ensure)
-   )
+     ess-r-mode) . eglot-ensure))
 
   :custom
   (eglot-send-changes-idle-time 0.1)
@@ -56,7 +52,7 @@
   )
 
 (use-package eldoc-box
-  :ensure t
+  :straight t
   :hook (eldoc-mode . eldoc-box-hover-at-point-mode)
   :config
   (setq eldoc-box-max-pixel-height (* (line-pixel-height) 30))
@@ -66,7 +62,7 @@
 
 
 (use-package consult-eglot
-  :ensure t
+  :straight t
   :after (eglot consult)
   :bind (:map minimacs-language-keymap
               ("s" . consult-eglot-symbols)

@@ -5,8 +5,7 @@
 ;;;
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 (use-package avy
-  :demand t
-  :ensure t
+  :straight t
   :bind (
          :map minimacs-jump-keymap
            ("j" . avy-goto-word-0)
@@ -18,5 +17,5 @@
 
 ;; Easy jumping between windows
 (use-package ace-window
-  :ensure t
+  :straight t
   :bind ("M-j" . ace-window))

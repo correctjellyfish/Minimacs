@@ -5,7 +5,7 @@
 ;;;
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 (use-package denote
-  :ensure t
+  :straight t
   :hook (dired-mode . denote-dired-mode)
   :bind
   (:map minimacs-notes-keymap
@@ -26,7 +26,7 @@
   (denote-rename-buffer-mode 1))
 
 (use-package denote-data
-  :ensure t
+  :straight t
   :init
   ;; Here add any symbols you have modified which you want the cache to be aware of.
   (setq denote-data-asynchronous-build-variables-extra nil)
@@ -34,16 +34,15 @@
   (denote-data-mode 1))
 
 (use-package consult-denote
-  :ensure t
-  :bind
-  (:map minimacs-notes-keymap
-        ("f" . consult-denote-find)
-        ("g" . consult-denote-grep))
+  :straight t
+  :bind (:map minimacs-notes-keymap
+              ("f" . consult-denote-find)
+              ("g" . consult-denote-grep))
   :config
   (consult-denote-mode 1))
 
 (use-package denote-markdown
-  :ensure t
+  :straight t
   ;; Bind these commands to key bindings of your choice.
   :commands ( denote-markdown-convert-links-to-file-paths
               denote-markdown-convert-links-to-denote-type
@@ -51,7 +50,7 @@
               denote-markdown-convert-obsidian-links-to-denote-type ))
 
 (use-package denote-menu
-  :ensure t
+  :straight t
   :bind (:map minimacs-notes-keymap
               ("m" . denote-menu)
               :map denote-menu-mode-map

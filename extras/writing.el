@@ -6,25 +6,25 @@
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Citation help
 (use-package citar
-             :ensure t
+             :straight t
              :hook (typst-ts-mode . citar-capf-setup)
              :bind (:map minimacs-writing-keymap
                     ("c" . citar-insert-citation))
              )
 (use-package citar-typst
-             :ensure t
+             :straight t
              :commands (citar-typst-mode)
              :hook (typst-ts-mode . citar-typst-mode)
              )
 
 ;; Focus by dimming text outside of region
 (use-package focus
-             :commands (focus-mode)
-             :config
-             (add-to-list 'focus-mode-to-thing '(typst-ts-mode . paragraph))
-             (add-to-list 'focus-mode-to-thing '(markdown-mode . paragraph))
-             (add-to-list 'focus-mode-to-thing '(text-mode . paragraph))
-             )
+  :commands (focus-mode)
+  :straight t
+  :config
+  (add-to-list 'focus-mode-to-thing '(typst-ts-mode . paragraph))
+  (add-to-list 'focus-mode-to-thing '(markdown-mode . paragraph))
+  (add-to-list 'focus-mode-to-thing '(text-mode . paragraph)))
 
 (defun my/writeroom (arg)
   "Hook used for writeroom-mode, ARG indicates if entering or leaving."
@@ -54,16 +54,16 @@
 
 (use-package visual-fill-column
   :defer t
-  :ensure t)
+  :straight t)
 
 (use-package writeroom-mode
-  :ensure t
+  :straight t
   :bind (:map minimacs-writing-keymap
               ("z" . writeroom-mode))
   )
 
 ;; Spellchecking
 (use-package jinx
+  :straight t
   :hook ((prog-mode text-mode) . jinx-mode)
-  :bind ("M-$" . jinx-correct)
-  )
+  :bind ("M-$" . jinx-correct))

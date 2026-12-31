@@ -25,7 +25,7 @@
 
 
 (use-package meow
-  :ensure t
+  :straight t
   :config
   (meow-setup)
   (meow-global-mode 1)
