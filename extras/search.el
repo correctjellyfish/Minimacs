@@ -48,6 +48,11 @@
   :config
   (setq wgrep-auto-save-buffer t))
 
+;; Use CTRLF instead of default isearch
+(use-package ctrlf
+  :straight t
+  :config (ctrlf-mode +1))
+
 ;; Search region on Wikipedia
 (defun search-region-wikipedia ()
   "Search the current region on Wikipedia."

@@ -108,31 +108,20 @@
   )
 
 ;; Major mode for OCaml programming
-(use-package tuareg
+(use-package neocaml
+  :straight t)
+
+;; Integrate ocaml-lsp with eglot
+(use-package ocaml-eglot
   :straight t
-  :mode (("\\.ocamlinit\\'" . tuareg-mode)))
+  :after neocaml
+  :hook
+  (neocaml-base-mode . ocaml-eglot-mode)
+  (ocaml-eglot-mode . eglot-ensure))
 
 ;; Major mode for editing Dune project files
 (use-package dune
   :straight t)
-
-;; Merlin provides advanced IDE features
-(use-package merlin
-  :straight t
-  :config
-  (add-hook 'tuareg-mode-hook #'merlin-mode)
-  ;; we're using flycheck instead
-  (setq merlin-error-after-save nil))
-
-(use-package merlin-eldoc
-  :straight t
-  :hook ((tuareg-mode) . merlin-eldoc-setup))
-
-;; This uses Merlin internally
-(use-package flycheck-ocaml
-  :straight t
-  :config
-  (flycheck-ocaml-setup))
 
 ;; Zig programming language
 (use-package zig-mode

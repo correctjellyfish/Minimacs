@@ -4,11 +4,6 @@
 ;;;   Basic settings
 ;;;
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;; Package initialization
-;; Add MELPA to the list of ELPAs that Emacs will read.
-(with-eval-after-load 'package
-  (add-to-list 'package-archives '("melpa" . "https://melpa.org/packages/") t))
-
 ;; Use straight.el instead of package.el
 (defvar bootstrap-version)
 (let ((bootstrap-file
@@ -25,6 +20,8 @@
       (goto-char (point-max))
       (eval-print-last-sexp)))
   (load bootstrap-file nil 'nomessage))
+(add-to-list 'straight-built-in-pseudo-packages 'eglot)
+(add-to-list 'straight-built-in-pseudo-packages 'project)
 
 ;; Stop the splash Screen
 (setopt inhibit-splash-screen t)

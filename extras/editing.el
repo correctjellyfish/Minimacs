@@ -16,8 +16,9 @@
 
 ;; Remove Whitespace
 (use-package ws-butler
-  :straight t
-  :defer t
+  :straight (:host github 
+             :repo "lewang/ws-butler" 
+             :branch "master")
   :hook (prog-mode . ws-butler-mode))
 
 ;; Expand region
@@ -161,7 +162,8 @@
 ;;;  Project   ;;
 ;;;;;;;;;;;;;;;;;
 ;; Project management
-(use-package project)         ; show project name in modeline
+(use-package project
+  :straight (:type built-in))         ; show project name in modeline
 
 
 ;;;;;;;;;;;;;;;;;

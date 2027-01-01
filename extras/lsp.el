@@ -5,6 +5,7 @@
 ;;;
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 (use-package eglot
+  :straight (:type built-in)
   ;; Configure hooks to automatically turn-on eglot for selected modes
   :hook
   (((python-ts-mode
