@@ -119,10 +119,6 @@
   (neocaml-base-mode . ocaml-eglot-mode)
   (ocaml-eglot-mode . eglot-ensure))
 
-;; Major mode for editing Dune project files
-(use-package dune
-  :straight t)
-
 ;; Zig programming language
 (use-package zig-mode
   :straight t
