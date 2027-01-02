@@ -11,14 +11,13 @@
 (use-package vundo
   :straight t
   :bind (:map minimacs-utils-keymap
-              ("u" . vundo))
-  )
+              ("u" . vundo)))
 
 ;; Remove Whitespace
 (use-package ws-butler
-  :straight (:host github 
-             :repo "lewang/ws-butler" 
-             :branch "master")
+  :straight (:host github
+                   :repo "lewang/ws-butler"
+                   :branch "master")
   :hook (prog-mode . ws-butler-mode))
 
 ;; Expand region
@@ -26,6 +25,46 @@
   :straight t
   :config (setq expreg-restore-point-on-quit t)
   :commands (expreg-expand expreg-contract))
+
+;; Smart parens
+(use-package smartparens
+  :straight t
+  :hook (prog-mode . smartparens-mode)
+  :config
+  (require 'smartparens-config)
+  (defhydra smartparens-hydra ()
+    "Smartparens"
+    ("f"  sp-forward-sexp "forward")
+    ("b"  sp-backward-sexp "backward")
+    ("n"  sp-next-sexp "next")
+    ("p"  sp-previous-sexp "prev")
+    ("d"  sp-down-sexp "down")
+    ("u"  sp-up-sexp "up")
+    ("s"  sp-forward-slurp-sexp "slurp")
+    ("S"  sp-backward-slurp-sexp "slurp back")
+    ("e"  sp-forward-barf-sexp "expel")
+    ("E"  sp-backward-barf-sexp "expel back")
+    ("k"  sp-kill-sexp "kill")
+    ("K"  sp-backward-kill-sexp "kill back")
+    ("c"  sp-copy-sexp "copy")
+    ("C"  sp-backward-copy-sexp "copy back")
+    ("q"  sp-split-sexp "split"))
+  :bind (:map minimacs-parens-keymap
+              ("f" . smartparens-hydra/sp-forward-sexp)
+              ("b" . smartparens-hydra/sp-backward-sexp)
+              ("n" . smartparens-hydra/sp-next-sexp)
+              ("p" . smartparens-hydra/sp-previous-sexp)
+              ("d" . smartparens-hydra/sp-down-sexp)
+              ("u" . smartparens-hydra/sp-up-sexp)
+              ("s" . smartparens-hydra/sp-forward-slurp-sexp)
+              ("S" . smartparens-hydra/sp-backward-slurp-sexp)
+              ("e" . smartparens-hydra/sp-forward-barf-sexp)
+              ("E" . smartparens-hydra/sp-backward-barf-sexp)
+              ("k" . smartparens-hydra/sp-kill-sexp)
+              ("K" . smartparens-hydra/sp-backward-kill-sexp)
+              ("c" . smartparens-hydra/sp-copy-sexp)
+              ("C" . smartparens-hydra/sp-backward-copy-sexp)
+              ("q" . smartparens-hydra/sp-split-sexp)))
 
 ;; TODO Comments
 (use-package comment-tags
@@ -40,8 +79,7 @@
           ("KLUDGE" . ,(list :weight 'bold :foreground "#E8B71A"))
           ("XXX" . ,(list :weight 'bold :foreground "#F7EAC8"))
           ("INFO" . ,(list :weight 'bold :foreground "#F7EAC8"))
-          ("DONE" . ,(list :weight 'bold :foreground "#1FDA9A"))
-          ))
+          ("DONE" . ,(list :weight 'bold :foreground "#1FDA9A"))))
   (setq comment-tags-comment-start-only t
         comment-tags-require-colon nil
         comment-tags-case-sensitive t
@@ -152,11 +190,7 @@
 
   ;; What to do if language grammar not installed: default is `ask';
   ;; other options are `always', and `ask-dir'.
-  (setopt treesit-auto-install-grammar 'ask)
-
-  :hook
-  ;; Auto parenthesis matching
-  (((prog-mode typst-ts-mode) . electric-pair-mode)))
+  (setopt treesit-auto-install-grammar 'ask))
 
 ;;;;;;;;;;;;;;;;;
 ;;;  Project   ;;
@@ -178,13 +212,13 @@
   (flycheck-annotate-mode)
   (global-flycheck-eglot-mode 1)
   :bind (:map minimacs-errors-keymap
-         ("n" . flycheck-next-error )
-         ("p" . flycheck-previous-error )
-         ("e" . flycheck-explain-error-at-point )
-         ("l" . flycheck-list-errors )
-         ("s" . flycheck-select-checker )
-         ("x" . flycheck-buffer )
-         ("v" . flycheck-verify-setup )))
+              ("n" . flycheck-next-error )
+              ("p" . flycheck-previous-error )
+              ("e" . flycheck-explain-error-at-point )
+              ("l" . flycheck-list-errors )
+              ("s" . flycheck-select-checker )
+              ("x" . flycheck-buffer )
+              ("v" . flycheck-verify-setup )))
 
 ;;;;;;;;;;;;;;;;;;;;
 ;;;  Formatting   ;;
@@ -198,6 +232,6 @@
   :commands (format-all-mode format-all-buffer)
   :bind (:map minimacs-buffer-keymap ("f" . format-all-buffer))
   :config (setq-default format-all-formatters
-		        '(("Shell" (shfmt "-i" "4" "-ci"))
-		          ("Markdown" (mdformat))
-                  ("Typst" (typstyle "--wrap-text=fill")))))
+		                '(("Shell" (shfmt "-i" "4" "-ci"))
+		                  ("Markdown" (mdformat))
+                          ("Typst" (typstyle "--wrap-text=fill")))))

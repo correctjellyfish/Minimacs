@@ -88,6 +88,15 @@
   )
 (global-set-key (kbd "C-c j") 'minimacs-jump-keymap)
 
+;;;;;;;;;;;;;;;;;;;;
+;;; K(C)ompletion ;;;
+;;;;;;;;;;;;;;;;;;;;
+(defvar-keymap minimacs-completion-keymap
+  :doc "Completion related keys"
+  :prefix t
+  )
+(global-set-key (kbd "C-c k") 'minimacs-completion-keymap)
+
 ;;;;;;;;;;;;;;;;
 ;;; Language ;;;
 ;;;;;;;;;;;;;;;;
@@ -115,14 +124,15 @@
   )
 (global-set-key (kbd "C-c n") 'minimacs-notes-keymap)
 
-;;;;;;;;;;;;;;;;;;;;
-;;; Com[p]letion ;;;
-;;;;;;;;;;;;;;;;;;;;
-(defvar-keymap minimacs-completion-keymap
-  :doc "Completion related keys"
+;;;;;;;;;;;;;;;;;;;
+;;; Parenthesis ;;;
+;;;;;;;;;;;;;;;;;;;
+(defvar-keymap minimacs-parens-keymap
+  :doc "Parenthesis/S-exp related keys"
   :prefix t
   )
-(global-set-key (kbd "C-c p") 'minimacs-completion-keymap)
+(global-set-key (kbd "C-c p") 'minimacs-parens-keymap)
+
 
 ;;;;;;;;;;;;;;
 ;;; Search ;;;

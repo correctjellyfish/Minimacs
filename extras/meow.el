@@ -133,6 +133,9 @@
      '("C-<down>" . windmove-down)
      '("C-<right>" . windmove-right)
      '("C-<left>" . windmove-left)
+     ;; Smart parens movement
+     '("C-{" . sp-beginning-of-sexp)
+     '("C-}" . sp-end-of-sexp)
      ;; Hideshow
      '("F b" . hs-hide-block)
      '("F B" . hs-show-block)
