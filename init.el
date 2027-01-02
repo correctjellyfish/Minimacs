@@ -123,6 +123,14 @@
   :prefix t
   )
 (global-set-key (kbd "C-c n") 'minimacs-notes-keymap)
+;;;;;;;;;;;
+;;; Org ;;;
+;;;;;;;;;;;
+(defvar-keymap minimacs-org-keymap
+  :doc "Org mode keymaps"
+  :prefix t
+  )
+(global-set-key (kbd "C-c o") 'minimacs-org-keymap)
 
 ;;;;;;;;;;;;;;;;;;;
 ;;; Parenthesis ;;;
@@ -284,6 +292,13 @@
 ;;;
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 (load-file (expand-file-name "extras/language_modes.el" user-emacs-directory))
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;;
+;;;   Org Mode
+;;;
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+(load-file (expand-file-name "extras/org.el" user-emacs-directory))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;;

@@ -65,5 +65,5 @@
 ;; Spellchecking
 (use-package jinx
   :straight t
-  :hook ((prog-mode text-mode) . jinx-mode)
+  :hook ((prog-mode text-mode org-mode markdown-mode) . jinx-mode)
   :bind ("M-$" . jinx-correct))

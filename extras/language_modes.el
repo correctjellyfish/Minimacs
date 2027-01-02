@@ -6,16 +6,6 @@
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 (use-package markdown-mode
   :straight t
-  :hook ((markdown-mode . visual-line-mode)))
-
-(use-package yaml-mode
-  :straight t)
-
-(use-package json-mode
-  :straight t)
-
-(use-package markdown-mode
-  :straight t
   :hook ((markdown-mode . visual-line-mode))
   :mode (("README\\.md\\'" . gfm-mode)
          ("\\.md\\'" . markdown-mode))
@@ -59,11 +49,26 @@
   :mode ("\\.clj\\'")
   )
 
+;; Common lisp
+(use-package sly
+  :straight t
+  :config
+  (setq sly-lisp-implementations
+      '((sbcl ("sbcl") :coding-system utf-8-unix)
+        (qlot ("qlot" "exec" "sbcl") :coding-system utf-8-unix)))
+  :mode ("\\.lisp\\'"))
+
 ;; Go-ts-mode (built-in)
 (use-package go-ts-mode
   :straight (:type built-in)
   :mode "\\.go\\'"
   :config (require 'dap-dlv-go))
+
+;; Nushell
+(use-package nushell-ts-mode
+  :straight (:type git :host github :repo "herbertjones/nushell-ts-mode")
+  :mode "\\.nu\\'")
+
 
 
 ;; Typst
