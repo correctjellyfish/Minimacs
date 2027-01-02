@@ -59,14 +59,9 @@
   :mode ("\\.clj\\'")
   )
 
-;; Java Treesitter Mode
-(use-package java-ts-mode
-  :straight nil
-  :mode "\\.java\\'"
-  )
-
 ;; Go-ts-mode (built-in)
 (use-package go-ts-mode
+  :straight (:type built-in)
   :mode "\\.go\\'"
   :config (require 'dap-dlv-go))
 
